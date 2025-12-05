@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Price Predictor</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1e272e; color: #d2dae2; padding: 20px; text-align: center; }
+        h1 { color: #00d2d3; text-shadow: 0 0 10px #00d2d3; }
+        .container { background-color: #2f3640; max-width: 800px; margin: 30px auto; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
+        label { color: #54a0ff; font-weight: bold; font-size: 0.9em; }
+        select, input { width: 100%; padding: 12px; background: #353b48; border: 1px solid #718093; color: white; border-radius: 5px; box-sizing: border-box; }
+        button { grid-column: span 2; background: linear-gradient(45deg, #e84118, #c0392b); /* Changed button gradient for consistency */ border: none; padding: 15px; color: white; font-size: 1.2em; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-top: 20px; }
+        button:hover { transform: scale(1.02); box-shadow: 0 0 15px #e84118; }
+        .result { margin-top: 30px; padding: 20px; background: #2f3542; border: 2px solid #00d2d3; border-radius: 10px; color: #00d2d3; font-size: 1.5em; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>AI Laptop Price Predictor</h1>
+    <div class="container">
+        <form action="/predict" method="POST">
+            <div class="form-grid">
+                {% for feature in feature_names %}
+                <div class="form-group">
+                    <label>{{ feature }}</label>
+                    {% if feature in options %}
+                        <select name="{{ feature }}" required>
+                            <option value="" disabled selected>Select {{ feature }}</option>
+                            {% for opt in options[feature] %}
+                                <option value="{{ opt }}">{{ opt }}</option>
+                            {% endfor %}
+                        </select>
+                    {% else %}
+                        <input type="number" step="any" name="{{ feature }}" placeholder="Enter value" required>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <button type="submit">Predict Price</button>
+            </div>
+        </form>
+        {% if prediction_text %}
+        <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
